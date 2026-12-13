@@ -7,9 +7,8 @@ on:
     paths:
       - '**/*.kt'
       - '**/*.kts'
-      - 'gradle/**'
-      - 'gradlew'
-      - 'gradle.properties'
+      - '**/*.yml'
+      - '**/*.properties'
 
 jobs:
   build:
@@ -19,19 +18,23 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
       - name: Build APK
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+        working-directory: SharpAquosRemote
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Sharp-AQUOS-Remote
-          path: app/build/outputs/apk/debug/*.apk
+          path: SharpAquosRemote/app/build/outputs/apk/debug/*.apk
