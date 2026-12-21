@@ -156,11 +156,11 @@ private fun AquosRemoteScreen() {
                 }
                 Slider(value = volume, onValueChange = { volume = it }, valueRange = 0f..100f, enabled = client != null)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { volume = (volume - 1).coerceAtLeast(0f); send("VOLM${(volume - 1).coerceAtLeast(0f).toInt()}") },
+                    OutlinedButton(onClick = { val next = (volume - 1).coerceAtLeast(0f); volume = next; send("VOLM${next.toInt()}") },
                         enabled = client != null, modifier = Modifier.weight(1f)) { Text("−") }
                     Button(onClick = { send("VOLM${volume.toInt()}") }, enabled = client != null,
                         modifier = Modifier.weight(2f)) { Text("Set Volume") }
-                    OutlinedButton(onClick = { volume = (volume + 1).coerceAtMost(100f); send("VOLM${(volume + 1).coerceAtMost(100f).toInt()}") },
+                    OutlinedButton(onClick = { val next = (volume + 1).coerceAtMost(100f); volume = next; send("VOLM${next.toInt()}") },
                         enabled = client != null, modifier = Modifier.weight(1f)) { Text("+") }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
