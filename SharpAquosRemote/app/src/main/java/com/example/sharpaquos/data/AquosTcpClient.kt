@@ -54,7 +54,8 @@ class AquosTcpClient(
         require(line.none { it == '\r' || it == '\n' }) { "Enter one line at a time." }
         // AQUOS commands are an 8-character payload. Preserve non-command
         // interactive input (such as username/password) exactly as typed.
-        val commandCodes = setOf("POWR", "VOLM", "MUTE", "IAVD", "ITGD", "ITVD", "IDEG", "CHUP", "CHDW", "CTBD", "CBSD", "CCSD", "WIDE", "OFTM", "CLCP", "RSPW")\n        val command = line.length in 5..8 && line.take(4) in commandCodes
+        val commandCodes = setOf("POWR", "VOLM", "MUTE", "IAVD", "ITGD", "ITVD", "IDEG", "CHUP", "CHDW", "CTBD", "CBSD", "CCSD", "WIDE", "OFTM", "CLCP", "RSPW")
+        val command = line.length in 5..8 && line.take(4) in commandCodes
         val payload = if (command) line.padEnd(8, ' ') else line
         require(!command || payload.length == 8) { "AQUOS commands must be 8 characters." }
         val out = output ?: error("Not connected.")
